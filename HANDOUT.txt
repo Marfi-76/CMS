@@ -1,0 +1,72 @@
+Course Management System (CMS) — One-Page Handout
+
+Purpose:
+- Quick demo & explanation of the CMS: admins create/assign courses, teachers view courses and students, students browse and register.
+
+Quick Setup (run before demo):
+- Import DB:
+  mysql -u root < database/schema.sql
+- Start Tomcat (from Tomcat `bin`):
+  ./catalina.sh start
+- Open: http://localhost:8080/Web1/
+
+Demo Credentials (from database/schema.sql):
+- Admin: admin / admin123
+- Teacher: john.smith / teacher123
+- Student: alice.cooper / student123
+
+Core Endpoints (forms/actions):
+- POST /login -> LoginServlet
+- POST /signup -> SignupServlet
+- POST /add-course -> AddCourseServlet
+- POST /register-course -> RegisterCourseServlet
+- GET /logout -> LogoutServlet
+
+Minimal Demo Script (speak & perform):
+1. Show `index.jsp` -> Click Login.
+2. Login as Admin: admin/admin123. Show `admin_dashboard.jsp` stats.
+3. Click Add Course, create a course (e.g., CS999), assign teacher -> show it appears.
+4. Logout -> Login as Teacher (john.smith) -> show assigned course and enrolled students list.
+5. Logout -> Login as Student (alice.cooper) -> enroll in an available course -> show it moves to "My Courses".
+6. Demonstrate logout invalidates session.
+
+High-level Flow (one-liner each):
+- Login: credentials -> DB SELECT -> create session (userId, name, userType) -> redirect to role dashboard.
+- Signup: form -> DB INSERT -> create session -> redirect by role.
+- Add Course: admin only -> DB INSERT `courses` -> redirect with success.
+- Register Course: student only -> DB INSERT `registrations` (unique constraint prevents duplicates).
+- Delete Course: admin deletes registrations then the course.
+
+Important Files to Mention:
+- src/main/java/servlets/LoginServlet.java
+- src/main/java/servlets/SignupServlet.java
+- src/main/java/servlets/AddCourseServlet.java
+- src/main/java/servlets/RegisterCourseServlet.java
+- src/main/java/util/DatabaseConnection.java
+- src/main/webapp/WEB-INF/web.xml
+- src/main/webapp/*.jsp
+- database/schema.sql
+
+Talking Points (explain to teacher):
+- Session-based role control: pages check `session.getAttribute("userType")`.
+- Data access: servlets use PreparedStatement; some JSPs execute SQL directly (mixes layers).
+- DB connection: singleton DatabaseConnection — ok for demo, use pool for production.
+- Error handling: exceptions printed for dev; production should hide stack traces.
+
+Security Notes (must mention):
+- Passwords are stored in plain text in DB — NOT secure. Use BCrypt hashing.
+- DB uses root with empty password in code — use a limited DB user + environment/JNDI config.
+- Add CSRF protection and move DB access out of JSPs (use DAOs + prepared statements everywhere).
+
+If Asked "What would you improve?":
+- Hash & salt passwords (BCrypt) and verify on login.
+- Use connection pooling (Tomcat DataSource or HikariCP).
+- Move SQL from JSPs to DAO classes (MVC separation).
+- Add server-side validation, CSRF tokens, and better error pages.
+
+Quick Q&A lines (prep answers):
+- Why sessions? — To remember authenticated user and enforce role-based pages.
+- How duplicates prevented for registrations? — DB UNIQUE (student_id, course_id); servlet catches errors.
+- Why use PreparedStatement? — Protects against SQL injection and handles parameters safely.
+
+-- End of Handout --

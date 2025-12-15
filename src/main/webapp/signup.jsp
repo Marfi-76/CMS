@@ -1,155 +1,160 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - Course Management System</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            font-family: 'Inter', sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-        }
-        .signup-container {
-            max-width: 500px;
-            width: 100%;
-        }
-        .signup-card {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-        }
-        .signup-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 50px 40px;
-            text-align: center;
-        }
-        .signup-header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin: 15px 0 8px;
-        }
-        .signup-header p {
-            margin: 0;
-            opacity: 0.9;
-            font-size: 15px;
-        }
-        .signup-body {
-            padding: 50px 45px;
-        }
-        .form-label {
-            font-weight: 500;
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-        .form-control, .form-select {
-            border-radius: 10px;
-            padding: 14px 16px;
-            border: 2px solid #e0e0e0;
-            transition: all 0.3s ease;
-            margin-bottom: 25px;
-            font-size: 15px;
-        }
-        .form-control:focus, .form-select:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
-        }
-        .btn-signup {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
-            border-radius: 10px;
-            padding: 16px;
-            font-weight: 600;
-            color: white;
-            width: 100%;
-            transition: transform 0.2s ease;
-            margin-top: 15px;
-            font-size: 16px;
-        }
-        .btn-signup:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
-        }
-        .signin-link {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 1px solid #e0e0e0;
-        }
-        .signin-link a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-        .signin-link a:hover {
-            color: #764ba2;
-        }
-    </style>
-</head>
-<body>
-    <div class="signup-container">
-        <div class="signup-card">
-            <div class="signup-header">
-                <i class="bi bi-person-plus-fill" style="font-size: 50px;"></i>
-                <h1>Create Account</h1>
-                <p>Join our Course Management System</p>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sign Up - Course Management System</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link href="css/style.css" rel="stylesheet">
+        <style>
+            .split-bg-right {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                padding: 3rem;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+                font-weight: 800;
+                line-height: 1.2;
+                margin-bottom: 1.5rem;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container-fluid min-vh-100 p-0 d-flex align-items-stretch">
+            <!-- Left Side: Signup Form -->
+            <div class="col-lg-5 col-12 bg-white d-flex align-items-center justify-content-center p-5">
+                <div class="w-100 animate-fade-in" style="max-width: 450px; animation-delay: 0.2s;">
+                    <div class="text-center mb-4 d-lg-none">
+                        <i class="bi bi-mortarboard-fill text-primary display-4"></i>
+                        <h2 class="fw-bold mt-2">CMS</h2>
+                    </div>
+
+                    <h3 class="fw-bold mb-1">Create Account</h3>
+                    <p class="text-muted mb-4">Join our learning community today.</p>
+
+                    <% if (request.getParameter("error") !=null) { %>
+                        <div class="alert alert-danger border-0 shadow-sm rounded-3 d-flex align-items-center mb-4">
+                            <i class="bi bi-exclamation-circle-fill me-2 fs-5"></i>
+                            <%= request.getParameter("error") %>
+                        </div>
+                        <% } %>
+
+                            <form action="signup" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small fw-bold">FULL NAME</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text border-end-0 bg-light rounded-start-3 ms-1 ps-3">
+                                            <i class="bi bi-person-video text-primary"></i>
+                                        </span>
+                                        <input type="text" class="form-control border-start-0 bg-light ps-2" name="name"
+                                            placeholder="John Doe" required style="border-left: none;">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small fw-bold">EMAIL ADDRESS</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text border-end-0 bg-light rounded-start-3 ms-1 ps-3">
+                                            <i class="bi bi-envelope text-primary"></i>
+                                        </span>
+                                        <input type="email" class="form-control border-start-0 bg-light ps-2"
+                                            name="email" placeholder="john@example.com" required
+                                            style="border-left: none;">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small fw-bold">USERNAME</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text border-end-0 bg-light rounded-start-3 ms-1 ps-3">
+                                            <i class="bi bi-person text-primary"></i>
+                                        </span>
+                                        <input type="text" class="form-control border-start-0 bg-light ps-2"
+                                            name="username" placeholder="johndoe" required style="border-left: none;">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small fw-bold">PASSWORD</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text border-end-0 bg-light rounded-start-3 ms-1 ps-3">
+                                            <i class="bi bi-lock text-primary"></i>
+                                        </span>
+                                        <input type="password" class="form-control border-start-0 bg-light ps-2"
+                                            name="password" placeholder="Min. 8 characters" required
+                                            style="border-left: none;">
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label text-muted small fw-bold">I AM A</label>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <input type="radio" class="btn-check" name="userType" id="student"
+                                                value="student" checked>
+                                            <label class="btn btn-outline-primary w-100 py-2" for="student">
+                                                <i class="bi bi-backpack2-fill d-block mb-1"></i> Student
+                                            </label>
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="radio" class="btn-check" name="userType" id="teacher"
+                                                value="teacher">
+                                            <label class="btn btn-outline-primary w-100 py-2" for="teacher">
+                                                <i class="bi bi-person-workspace d-block mb-1"></i> Teacher
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary-gradient w-100 py-3 mb-4 shadow-sm">
+                                    Create Account <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+
+                                <div class="text-center">
+                                    <span class="text-muted">Already have an account?</span>
+                                    <a href="login.jsp" class="text-decoration-none fw-bold ms-1"
+                                        style="color: #667eea;">Sign in</a>
+                                </div>
+                            </form>
+                </div>
             </div>
-            <div class="signup-body">
-                <% if (request.getAttribute("error") != null) { %>
-                    <div class="alert alert-danger mb-4">
-                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                        <%= request.getAttribute("error") %>
+
+            <!-- Right Side: Hero Area -->
+            <div class="col-lg-7 d-none d-lg-flex split-bg-right flex-column text-center">
+                <div class="animate-fade-in">
+                    <i class="bi bi-rocket-takeoff-fill display-1 mb-4 d-block" style="opacity: 0.9;"></i>
+                    <h1 class="hero-title">Start Your<br>Adventure</h1>
+                    <p class="lead mb-4" style="opacity: 0.9;">Join thousands of students and teachers transforming
+                        education together.</p>
+                    <div class="row justify-content-center g-4 mt-2">
+                        <div class="col-auto">
+                            <div class="d-flex align-items-center text-white">
+                                <i class="bi bi-check-circle-fill h4 me-2 mb-0" style="color: #2af598;"></i>
+                                <span class="h5 mb-0">Free Access</span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="d-flex align-items-center text-white">
+                                <i class="bi bi-check-circle-fill h4 me-2 mb-0" style="color: #2af598;"></i>
+                                <span class="h5 mb-0">Instant Setup</span>
+                            </div>
+                        </div>
                     </div>
-                <% } %>
-                <form action="signup" method="post">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Full Name</label>
-                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required autofocus>
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email Address</label>
-                        <input type="email" class="form-control" id="email" name="email" placeholder="your.email@example.com" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username</label>
-                        <input type="text" class="form-control" id="username" name="username" placeholder="Choose a username" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password" placeholder="Create a strong password" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="userType" class="form-label">I am a</label>
-                        <select class="form-select" id="userType" name="userType" required>
-                            <option value="">Select your role</option>
-                            <option value="student">Student</option>
-                            <option value="teacher">Teacher</option>
-                            <option value="admin">Administrator</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-signup">
-                        <i class="bi bi-person-check me-2"></i>Create Account
-                    </button>
-                </form>
-                <div class="signin-link">
-                    Already have an account? <a href="login.jsp">Sign in</a>
                 </div>
             </div>
         </div>
-    </div>
-</body>
-</html>
+    </body>
+
+    </html>
